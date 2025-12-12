@@ -45,8 +45,7 @@ grades = np.array([
 weights = np.array([0.2, 0.3, 0.2, 0.3])
 
 # TODO: Calculate the weighted average for each student
-weighted_averages = np.mean(weights)
-print(weighted_averages)
+weighted_averages = np.sum(grades * weights, axis=1)
 
 """
 The next part is Bonus and you may need to search about the answer
@@ -63,15 +62,15 @@ DO NOT USE any AI Model to search or complete it
 dataset = np.array([10, 12, 12, 13, 12, 11, 14, 13, 100, 12, 11, 10, 150])
 
 # TODO: Calculate the mean and standard deviation of the dataset
-mean_val = None
-std_dev = None
+mean_val = np.mean(dataset)
+std_dev = np.std(dataset)
 
 # TODO: Create a mask for values that are more than 2 standard deviations away from the mean
 # Hint: It's a boolean array of the same shape as dataset
-outlier_mask = None
+outlier_mask = np.abs(dataset - mean_val) > 2 * std_dev
 
 # TODO: Extract the outliers using the mask
-outliers = None
+outliers = dataset[outlier_mask]
 
 
 # ==========================================
@@ -83,4 +82,4 @@ outliers = None
 points = np.array([1, 4, 10, 15, 20])
 
 # TODO: Calculate the distance matrix where entry (i, j) is absolute value of (points[i] - points[j])
-distance_matrix = None
+distance_matrix = np.abs(points[:, np.newaxis] - points[np.newaxis, :])

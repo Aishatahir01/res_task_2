@@ -87,3 +87,55 @@ def main():
 
 if __name__ == "__main__":
     main()
+     
+#-----------------------------------------------------------------------
+def get_grades():
+    """
+    Asks the user to input grades one by one and returns a list of those grades.
+    """
+    grades = []
+
+    print("Enter grades (type 'done' or '-1' to finish):")
+
+    while True:
+        userinput = input("Grade:")
+        
+        if userinput.lower()=='done' or userinput=="-1":
+            break
+
+        try:
+            grades = float(userinput)
+            grades.append(grades)
+        except ValueError:
+            print("Invalid input,Please enter a number or 'done' to finish")
+        return grades
+
+def analyze_grades(scores_list):
+    """
+    Analyzes a list of scores to find the average,
+    number of passing grades, and number of failing grades.
+    """
+    if not scores_list:
+        print("no grades to analyze")
+        return
+
+    total = 0 
+    pass_count = 0
+    fail_count = 0
+
+    for score in scores_list:
+       total += score
+       if score >= 50:  # Assuming passing grade is 50
+          pass_count += 1
+       else:
+            fail_count += 1
+
+    average = total / len(scores_list)
+
+    print(f"\nResults:")
+    print(f"Average grade: {average:.2f}")
+    print(f"Number of passing grades: {pass_count}")
+    print(f"Number of failing grades: {fail_count}")
+
+grades_list = get_grades()        
+analyze_grades(grades_list) 
